@@ -2,7 +2,7 @@
 
 # Merhaba, ben Görkem 👋
 
-**Full-Stack Yazılım Geliştirici** · React / React Native · Spring Boot ile full-stack projeler geliştiriyorum
+**Backend odaklı Yazılım Geliştirici** · Java / Spring Boot · Kafka · Dağıtık sistemler
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/gorkemuysal)
 [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=flat&logo=gmail&logoColor=white)](mailto:gorkmuysal@gmail.com)
@@ -16,11 +16,24 @@
 
 ## 🇹🇷 Türkçe
 
-Gebze Teknik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. React ve React Native ekosisteminde web ve mobil ürünler geliştirirken, Spring Boot ile backend tarafını da aktif olarak ilerletiyorum. Teorik bilgiyi gerçek kullanıcı odaklı ürünler ve full-stack projeler üzerinden öğrenmeye odaklanıyorum.
+Gebze Teknik Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Java ve Spring Boot ile backend geliştiriyorum; React ve React Native ile web ve mobil tarafta da ürün çıkarmış biri olarak sistemi uçtan uca düşünmeye çalışıyorum.
 
-Şu anda farklı full-stack projelerde backend, web ve mobil katmanlarını birlikte tasarlayıp geliştiriyorum. Bu süreçte aynı API ve iş mantığını farklı platformlara taşıyarak tutarlı ürünler üretmeye çalışıyorum. Son dönemde backend tarafında özellikle **bankacılık sektöründe öne çıkan konulara** odaklanıyorum: mikroservis mimarisi, OAuth2 / Keycloak ile güvenlik, Kafka ile event-driven iletişim ve dağıtık sistemlerde veri tutarlılığı.
+Yapay zekâ geliştikçe kod yazmanın ortadan kalkmadığını, daha çok şekil değiştirdiğini düşünüyorum. Bence işin "mühendislik" tarafı, yani neyin neyi etkilediğini anlamak, giderek daha önemli hale geliyor. Bu yüzden son dönemde **dağıtık sistemlere** odaklanıyorum: bir servis çökünce, bir mesaj iki kez gelince ya da bir istek zaman aşımına uğrayınca sistemin ne yaptığını anlamak ve bunu testlerle kanıtlamak.
 
-### 🏦 Öne Çıkan Proje: MiniBank
+### 🧨 Öne Çıkan Proje: Breaking Distributed Systems
+
+Dağıtık sistemlerin klasik problemlerini 11 küçük projede ele aldığım bir seri. Her projede aynı yolu izliyorum: sistemi önce bilerek bozuyorum, hasarı bir sayıyla ölçüyorum, düzeltiyorum ve düzeldiğini testle kanıtlıyorum.
+
+- **Konular:** lost update ve kilitler, deadlock, Kafka'da sıralama ve offset commit, transactional outbox, inbox ve idempotency, choreography ve orchestration saga, timeout / retry / circuit breaker, uçtan uca tracing
+- **Bitirme projesi:** beş servisli bir yemek siparişi sistemi. Her servisin kendi veritabanı var, servisler Kafka üzerinden konuşuyor. Testlerde servisler ve Kafka rastgele anlarda `docker kill` ile öldürülüyor; ardından bağımsız bir denetçi bütün veritabanlarını kontrol ediyor: kimseden iki kez para çekilmiyor, hiçbir sipariş yarıda kalmıyor.
+- **Belgeler:** her önemli karar için bir ADR (9 adet), tasarım belgesi ve *"Why the outbox is not exactly-once"* başlıklı bir yazı
+- **Teknolojiler:** Java 25, Spring Boot, Kafka, PostgreSQL, Testcontainers, OpenTelemetry, Prometheus, Grafana
+
+> Bu seride yapay zekâyı (Claude) işi devretmek için değil, hızlanmak ve öğrenmek için kullandım. Her deneyin neden kırıldığını ve her düzeltmenin bedelini anlamadan sonraki adıma geçmedim; kararları ADR'lerde gerekçeleriyle yazdım.
+
+[![GitHub](https://img.shields.io/badge/GitHub-breaking--distributed--systems-181717?style=flat&logo=github&logoColor=white)](https://github.com/grkmuysl/breaking-distributed-systems)
+
+### 🏦 MiniBank
 
 Mikroservis tabanlı bir para transferi platformu. Hesap, transfer ve dolandırıcılık kontrolü ayrı servislerde çalışıyor; transferler Kafka üzerinden yürüyen bir **Saga** ile yönetiliyor.
 
@@ -29,13 +42,13 @@ Mikroservis tabanlı bir para transferi platformu. Hesap, transfer ve dolandır�
 - **Finansal doğruluk:** `BigDecimal`, bloke (provizyon) modeli, ledger, idempotency, deadlock'a karşı sıralı kilitleme
 - **Altyapı:** Kendi yazdığım multi-stage Dockerfile'lar, Docker Compose, Redis ile dağıtık rate limiting
 
-> Bu projenin kodlarının büyük kısmı yapay zeka (Claude) desteğiyle yazıldı. Amaç; Keycloak, Kafka ve Saga gibi kapsamlı konuları adım adım tasarlayıp test ederek daha hızlı öğrenmekti. Detaylar projenin README dosyasında.
+> Bu projenin kodlarının büyük kısmı yapay zekâ (Claude) desteğiyle yazıldı. Amaç; Keycloak, Kafka ve Saga gibi kapsamlı konuları adım adım tasarlayıp test ederek daha hızlı öğrenmekti. Detaylar projenin README dosyasında.
 
 [![GitHub](https://img.shields.io/badge/GitHub-minibank-181717?style=flat&logo=github&logoColor=white)](https://github.com/grkmuysl/minibank)
 
 ### 🧩 Full-Stack Çalışmalarım
 
-Kişiler, kategoriler ve doğum günü takibi gibi alanlarda çalışan projeler geliştiriyorum. Bu kapsamda backend, web ve mobil uygulamaları aynı ekosistemde birleştirerek deneyim kazanıyorum.
+Backend, web ve mobil uygulamayı aynı ekosistemde birlikte tasarlayıp geliştirdiğim projeler.
 
 - **Birthday Tracker:** doğum günü takibi, kategori yönetimi ve kullanıcı bazlı veri izolasyonu
 - **Backend:** Spring Boot, Spring Security, JWT, JPA, Flyway, PostgreSQL, Kafka (outbox pattern)
@@ -47,15 +60,15 @@ Kişiler, kategoriler ve doğum günü takibi gibi alanlarda çalışan projeler
 
 ### 🛠️ Teknolojiler
 
-`React` `React Native` `JavaScript (ES6+)` `TypeScript` `Redux / Context API` `Chakra UI` `Bootstrap`
 `Java` `Spring Boot` `Spring Data JPA` `Spring Security` `Spring Cloud Gateway` `PostgreSQL` `SQL`
-`Apache Kafka` `Keycloak` `Redis` `Docker`
+`Apache Kafka` `Keycloak` `Redis` `Docker` `Testcontainers` `OpenTelemetry` `Prometheus` `Grafana`
+`React` `React Native` `JavaScript (ES6+)` `TypeScript` `Redux / Context API` `Chakra UI` `Bootstrap`
 `Node.js` `Supabase` `Firebase`
 `Git & GitHub` `Vercel` `Railway`
 
-### 🚀 Spring Boot Öğrenme Yolculuğu
+### 🚀 Öğrenme Yolculuğu
 
-Katmanlı mimariden başlayıp güvenlik, migration, concurrency, event-driven mimari ve mikroservislere doğru ilerleyen 7 projelik bir seri:
+Katmanlı mimariden başlayıp güvenlik, migration, concurrency, event-driven mimari ve mikroservislere, oradan da dağıtık sistemlere ilerleyen bir yol:
 
 | # | Proje | Odak Noktası | Öne Çıkan Teknolojiler | Repo |
 |---|---|---|---|---|
@@ -66,10 +79,11 @@ Katmanlı mimariden başlayıp güvenlik, migration, concurrency, event-driven m
 | 5 | Event Booking Application | Rol tabanlı yetki, refresh token, cache, rate limiting | MapStruct, Caffeine, Bucket4j | [↗](https://github.com/grkmuysl/spring-boot-event-booking-application) |
 | 6 | Birthday Tracker | Full-stack ürün, outbox pattern, ayrı bildirim servisi | React, Expo, Kafka | [↗](https://github.com/grkmuysl/birthdayTracker) |
 | 7 | MiniBank \* | Mikroservisler, OAuth2 / Keycloak, Saga, Docker | Keycloak, Kafka, Spring Cloud Gateway, Redis | [↗](https://github.com/grkmuysl/minibank) |
+| 8 | Breaking Distributed Systems | 11 projede dağıtık sistem problemleri: bozup ölçmek, düzeltip kanıtlamak | Kafka, PostgreSQL, Testcontainers, OpenTelemetry | [↗](https://github.com/grkmuysl/breaking-distributed-systems) |
 
 > Her proje bilinçli olarak bir önceki projenin eksiklerini ele alacak şekilde tasarlandı; amaç üretime hazır olma kaygısı değil, konuları derinlemesine ve izlenebilir şekilde öğrenmekti.
 >
-> \* MiniBank'ta kodun büyük kısmı yapay zeka desteğiyle yazıldı; amaç kapsamlı yeni konuları daha hızlı öğrenmekti.
+> \* MiniBank'ta kodun büyük kısmı yapay zekâ desteğiyle yazıldı; amaç kapsamlı yeni konuları daha hızlı öğrenmekti.
 
 ### 📱 Diğer Projeler
 
@@ -81,11 +95,24 @@ Katmanlı mimariden başlayıp güvenlik, migration, concurrency, event-driven m
 
 ## 🇬🇧 English
 
-I'm a Computer Engineering student at Gebze Technical University and a Full-Stack Software Developer with hands-on experience building web and mobile products. I focus on the React and React Native ecosystem to create scalable interfaces and cross-platform experiences, while also deepening my backend work with Spring Boot.
+I'm a Computer Engineering student at Gebze Technical University. I build backends with Java and Spring Boot, and having shipped web and mobile products with React and React Native, I try to think about systems end to end.
 
-I currently work across several full-stack projects, with **Birthday Tracker** as one example of how I combine backend, web, and mobile layers into a single product experience. My goal is to build consistent end-to-end solutions by reusing the same API design and business logic across platforms. On the backend side, I'm currently focusing on **topics that matter in the banking sector**: microservice architecture, security with OAuth2 / Keycloak, event-driven communication with Kafka, and data consistency in distributed systems.
+As AI improves, I don't think writing code is going away; it is changing shape. I believe the "engineering" part, understanding what affects what, is becoming more important. That is why I'm currently focusing on **distributed systems**: understanding what a system does when a service crashes, a message arrives twice or a request times out, and proving it with tests.
 
-### 🏦 Featured Project: MiniBank
+### 🧨 Featured Project: Breaking Distributed Systems
+
+A series of 11 small projects on the classic problems of distributed systems. Every project follows the same path: break the system on purpose, measure the damage with a number, fix it, and prove the fix with a test.
+
+- **Topics:** lost updates and locking, deadlocks, Kafka ordering and offset commits, the transactional outbox, inbox and idempotency, choreography and orchestration sagas, timeouts / retries / circuit breakers, end-to-end tracing
+- **Capstone:** a five-service food ordering system. Each service owns its database and the services talk over Kafka. In the tests, services and Kafka are killed at random moments with `docker kill`; an independent auditor then checks every database: no one is charged twice and no order is left half-finished.
+- **Docs:** an ADR for every major decision (9 in total), a design document and an essay, *"Why the outbox is not exactly-once"*
+- **Tech:** Java 25, Spring Boot, Kafka, PostgreSQL, Testcontainers, OpenTelemetry, Prometheus, Grafana
+
+> In this series I used AI (Claude) not to hand the work off, but to move faster and to learn. I didn't move to the next step until I understood why an experiment broke and what a fix cost, and I wrote the decisions down with their reasons in ADRs.
+
+[![GitHub](https://img.shields.io/badge/GitHub-breaking--distributed--systems-181717?style=flat&logo=github&logoColor=white)](https://github.com/grkmuysl/breaking-distributed-systems)
+
+### 🏦 MiniBank
 
 A microservice-based money transfer platform. Accounts, transfers, and fraud checks run as separate services; transfers are coordinated by a **Saga** running over Kafka.
 
@@ -100,7 +127,7 @@ A microservice-based money transfer platform. Accounts, transfers, and fraud che
 
 ### 🧩 Full-Stack Projects
 
-I build applications around personal contact and birthday tracking workflows. In this space, I design and develop the backend, web frontend, and mobile app together as one system.
+Projects where I design and develop the backend, web frontend, and mobile app together as one system.
 
 - **Birthday Tracker:** birthday tracking, category management, and user-scoped data isolation
 - **Backend:** Spring Boot, Spring Security, JWT, JPA, Flyway, PostgreSQL, Kafka (outbox pattern)
@@ -112,15 +139,15 @@ I build applications around personal contact and birthday tracking workflows. In
 
 ### 🛠️ Tech Stack
 
-`React` `React Native` `JavaScript (ES6+)` `TypeScript` `Redux / Context API` `Chakra UI` `Bootstrap`
 `Java` `Spring Boot` `Spring Data JPA` `Spring Security` `Spring Cloud Gateway` `PostgreSQL` `SQL`
-`Apache Kafka` `Keycloak` `Redis` `Docker`
+`Apache Kafka` `Keycloak` `Redis` `Docker` `Testcontainers` `OpenTelemetry` `Prometheus` `Grafana`
+`React` `React Native` `JavaScript (ES6+)` `TypeScript` `Redux / Context API` `Chakra UI` `Bootstrap`
 `Node.js` `Supabase` `Firebase`
 `Git & GitHub` `Vercel` `Railway`
 
-### 🚀 Spring Boot Learning Journey
+### 🚀 Learning Journey
 
-A seven-project series progressing from basic layered architecture to security, migrations, concurrency, event-driven architecture, and microservices:
+A path that starts with basic layered architecture, moves through security, migrations, concurrency, event-driven architecture and microservices, and arrives at distributed systems:
 
 | # | Project | Focus | Key Tech | Repo |
 |---|---|---|---|---|
@@ -131,6 +158,7 @@ A seven-project series progressing from basic layered architecture to security, 
 | 5 | Event Booking Application | Role-based authorization, refresh tokens, caching, rate limiting | MapStruct, Caffeine, Bucket4j | [↗](https://github.com/grkmuysl/spring-boot-event-booking-application) |
 | 6 | Birthday Tracker | Full-stack product, outbox pattern, separate notification service | React, Expo, Kafka | [↗](https://github.com/grkmuysl/birthdayTracker) |
 | 7 | MiniBank \* | Microservices, OAuth2 / Keycloak, Saga, Docker | Keycloak, Kafka, Spring Cloud Gateway, Redis | [↗](https://github.com/grkmuysl/minibank) |
+| 8 | Breaking Distributed Systems | Distributed systems problems across 11 projects: break and measure, fix and prove | Kafka, PostgreSQL, Testcontainers, OpenTelemetry | [↗](https://github.com/grkmuysl/breaking-distributed-systems) |
 
 > Each project was deliberately designed to address the previous one’s gaps. The goal was not to aim for full production-readiness at once, but to learn each topic in a controlled, traceable way.
 >
